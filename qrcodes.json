@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "exportDate": "2025-08-22T00:00:00.000Z",
+  "qrCodes": [],
+  "totalCount": 0,
+  "metadata": {
+    "application": "QR Code Generator",
+    "description": "Permanent storage for generated QR codes",
+    "format": "JSON",
+    "fields": {
+      "id": "Unique identifier for each QR code",
+      "text": "Original text/URL used to generate QR code",
+      "size": "QR code size in pixels",
+      "color": "Foreground color in hex format",
+      "backgroundColor": "Background color in hex format",
+      "timestamp": "Generation timestamp",
+      "createdAt": "Creation date",
+      "updatedAt": "Last update date (if modified)",
+      "imageData": "Base64 encoded PNG image data"
+    }
+  }
+}

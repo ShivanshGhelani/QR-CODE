@@ -1,0 +1,26 @@
+{
+  "name": "qr-code-generator",
+  "version": "1.0.0",
+  "description": "Vercel-ready QR Code Generator with permanent storage",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'No build process needed for static site'",
+    "start": "vercel dev"
+  },
+  "keywords": [
+    "qr-code",
+    "generator",
+    "vercel",
+    "javascript",
+    "static-site"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "your-repo-url"
+  }
+}

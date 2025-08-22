@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>QR Code Generator</h1>
+            <p>Generate and store QR codes permanently</p>
+        </header>
+
+        <div class="generator-section">
+            <div class="preset-templates">
+                <h3>Quick Templates</h3>
+                <div class="template-buttons">
+                    <button class="template-btn" onclick="qrGenerator.useTemplate('join')">Join via QR Code</button>
+                    <button class="template-btn" onclick="qrGenerator.useTemplate('feedback')">Feedback via QR Code</button>
+                    <button class="template-btn" onclick="qrGenerator.useTemplate('contact')">Contact Info</button>
+                    <button class="template-btn" onclick="qrGenerator.useTemplate('wifi')">WiFi Access</button>
+                    <button class="template-btn" onclick="qrGenerator.useTemplate('event')">Event Details</button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="linkInput">Enter URL or Text:</label>
+                <input type="text" id="linkInput" placeholder="https://example.com" required>
+                <button id="generateBtn">Generate QR Code</button>
+            </div>
+            
+            <div class="logo-section">
+                <div class="logo-group">
+                    <label for="logoUpload">Add Logo (Optional):</label>
+                    <input type="file" id="logoUpload" accept="image/*">
+                    <div class="logo-options">
+                        <label for="logoSize">Logo Size:</label>
+                        <select id="logoSize">
+                            <option value="20">Small (20%)</option>
+                            <option value="25" selected>Medium (25%)</option>
+                            <option value="30">Large (30%)</option>
+                        </select>
+                        <button id="removeLogo" style="display: none;">Remove Logo</button>
+                    </div>
+                    <div id="logoPreview" class="logo-preview"></div>
+                </div>
+            </div>
+            
+            <div class="options">
+                <div class="option-group">
+                    <label for="sizeSelect">Size:</label>
+                    <select id="sizeSelect">
+                        <option value="200">200x200</option>
+                        <option value="300" selected>300x300</option>
+                        <option value="400">400x400</option>
+                        <option value="500">500x500</option>
+                    </select>
+                </div>
+                
+                <div class="option-group">
+                    <label for="colorInput">Color:</label>
+                    <input type="color" id="colorInput" value="#000000">
+                </div>
+                
+                <div class="option-group">
+                    <label for="bgColorInput">Background:</label>
+                    <input type="color" id="bgColorInput" value="#ffffff">
+                </div>
+                
+                <div class="option-group">
+                    <label for="errorLevel">Error Correction:</label>
+                    <select id="errorLevel">
+                        <option value="L">Low (7%)</option>
+                        <option value="M" selected>Medium (15%)</option>
+                        <option value="Q">Quartile (25%)</option>
+                        <option value="H">High (30%)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="data-embed-section">
+                <div class="embed-group">
+                    <label for="dataEmbed">Embed Additional Data (Optional):</label>
+                    <textarea id="dataEmbed" placeholder='{"name": "John Doe", "email": "john@example.com", "phone": "+1234567890"}' rows="3"></textarea>
+                    <small class="help-text">Add extra data in JSON format that will be embedded in the QR code</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-section">
+            <div id="qrResult" class="qr-display">
+                <canvas id="qrCanvas"></canvas>
+                <div class="qr-actions">
+                    <button id="downloadBtn" style="display: none;">Download PNG</button>
+                    <button id="saveBtn" style="display: none;">Save to Collection</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="collection-section">
+            <h2>Saved QR Codes</h2>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search saved QR codes...">
+            </div>
+            <div id="savedQRs" class="saved-qr-grid">
+                <!-- Saved QR codes will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
